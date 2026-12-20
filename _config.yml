@@ -1,3 +1,8 @@
 theme: jekyll-theme-minimal
 title: IToolbox's homepage
 description: Bookmark this to keep an eye on IToolbox project updates!
+
+# Publish only the web page (index.html, css, js, img). Notes and docs stay in the repo but off the site.
+exclude:
+  - README.md
+  - docs
