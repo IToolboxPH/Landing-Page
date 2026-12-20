@@ -18,9 +18,9 @@
   if (year) year.textContent = new Date().getFullYear();
 
   // Contact form
-  // If the form has a data-endpoint (for example a Formspree URL), messages are
-  // POSTed there. Without one, the form opens the visitor's email app with the
-  // message filled in, so nothing is silently lost.
+  // Messages are POSTed to the form's data-endpoint (Formspree). Without one,
+  // the form falls back to opening the visitor's email app with the message
+  // filled in, so nothing is silently lost.
   var form = document.getElementById('contact-form');
   if (!form) return;
 
@@ -32,24 +32,30 @@
   }
 
   var note = form.querySelector('.form-note');
+  var button = form.querySelector('button[type="submit"]');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var data = new FormData(form);
+    var label = select ? select.options[select.selectedIndex].text : '';
+    var subject = 'Website inquiry: ' + label;
     var endpoint = form.getAttribute('data-endpoint');
     if (endpoint) {
+      data.set('interest', label);
+      data.set('_subject', subject);
+      button.disabled = true;
+      note.textContent = 'Sending...';
       fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error(r.status);
           form.reset();
-          note.textContent = 'Thanks! Your message was sent. We usually reply within two business days.';
+          note.textContent = 'Thanks! Your message was sent. We\'ll get back to you by email soon.';
         })
         .catch(function () {
           note.textContent = 'Sorry, the message could not be sent. Please email us directly at ' + form.dataset.email + '.';
-        });
+        })
+        .then(function () { button.disabled = false; });
       return;
     }
-    var label = select ? select.options[select.selectedIndex].text : '';
-    var subject = 'Website inquiry: ' + label;
     var body = 'Name: ' + data.get('name') + '\nEmail: ' + data.get('email') +
       '\nOrganization: ' + (data.get('company') || '-') + '\nInterest: ' + label + '\n\n' + data.get('message');
     location.href = 'mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
