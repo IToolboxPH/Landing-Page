@@ -146,7 +146,8 @@
             <li><span class="icon"><i class="fa-solid fa-location-dot"></i></span><div><small>Location</small>Philippines</div></li>
           </ul>
         </div>
-        <form id="contact-form" class="card" data-email="itoolbox2019@gmail.com">
+        <form id="contact-form" class="card" action="https://formspree.io/f/mjyragnl" method="POST" data-endpoint="https://formspree.io/f/mjyragnl" data-email="itoolbox2019@gmail.com">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="row">
             <div><label for="name">Name</label><input id="name" name="name" required autocomplete="name"></div>
             <div><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
@@ -170,7 +171,7 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" required></textarea>
           <button class="btn btn-primary" type="submit">Send message <i class="fa-solid fa-paper-plane"></i></button>
-          <p class="form-note" aria-live="polite">Sending opens your email app with your message filled in.</p>
+          <p class="form-note" aria-live="polite">We'll reply to the email address you give.</p>
         </form>
       </div>
     </section>
