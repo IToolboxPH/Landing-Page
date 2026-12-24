@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<title>May Pamaskong sorpresa para sa'yo</title>
+<meta name="claude:search" content="An interactive Christmas greeting with a Filipino night scene: tap the parol to light the tree, open the gift, and read a greeting signed with the sender's name. Visitors type a name to make their own and share it. Also: Christmas e-card, Pasko greeting, parol.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="I-tap ang parol at buksan ang regalo. Gumawa rin ng sorpresa na may pangalan mo.">
+<meta name="theme-color" content="#0d1440">
+<meta property="og:title" content="May Pamaskong sorpresa para sa'yo 🎄">
+<meta property="og:description" content="I-tap ang parol at buksan ang regalo.">
+<meta property="og:image" content="https://itoolbox.tech/pasko/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/itoolbox-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oleo+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pasko.css">
+</head>
+<body data-step="load">
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+  <div id="intro" class="words" hidden>
+    <h1 class="name" data-name></h1>
+    <p>may iniwang Pamaskong sorpresa para sa'yo</p>
+  </div>
+
+  <div id="greeting" class="words" aria-live="polite" hidden>
+    <h2>Maligayang Pasko!</h2>
+    <p>Sana'y busog ang tiyan, kumpleto ang pamilya, at magaan ang puso mo ngayong Pasko.</p>
+    <p class="sign">Nagmamahal,</p>
+    <p class="name" data-name></p>
+  </div>
+
+  <button id="tap" type="button" hidden><span id="tap-label">I&#8209;tap ang parol</span></button>
+</main>
+
+<button id="sound" type="button" aria-pressed="true" aria-label="Tunog" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m17 9 5 6m0-6-5 6"/></svg>
+</button>
+
+<section id="panel" hidden>
+  <form id="make" hidden>
+    <label for="who" id="make-title">Gumawa ng Pamaskong sorpresa na may pangalan mo</label>
+    <div class="row">
+      <input id="who" name="n" maxlength="24" autocomplete="given-name" placeholder="Pangalan mo" required>
+      <button type="submit">Gawin</button>
+    </div>
+  </form>
+
+  <div id="share" hidden>
+    <p class="lead">Handa na ang sorpresa mo! I&#8209;share sa pamilya, barkada, o sa GC.</p>
+    <div class="grid">
+      <a id="s-messenger" class="messenger" href="#">Messenger</a>
+      <a id="s-facebook" class="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+      <a id="s-sms" class="sms" href="#">Text</a>
+      <button id="s-copy" class="copy" type="button">Kopyahin ang link</button>
+    </div>
+    <p id="status" role="status"></p>
+    <button id="again" class="plain" type="button">Palitan ang pangalan</button>
+  </div>
+
+  <p class="by"><a href="https://itoolbox.tech/">Gawa ng IToolbox</a><a class="follow" href="https://www.facebook.com/IToolbox" target="_blank" rel="noopener">I-follow kami sa Facebook</a></p>
+</section>
+
+<script type="module" src="pasko.js"></script>
+</body>
+</html>
