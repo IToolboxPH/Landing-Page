@@ -6,5 +6,6 @@ Source of the IToolbox company website, https://itoolbox.tech, served by GitHub 
 - `css/site.css`, `js/site.js`: the shared IToolbox design, kept identical with the products site (IToolboxPH/Products-Services-Page)
 - `img/`: logo and partner logos
 - `pasko/`: the shareable Christmas greeting, https://itoolbox.tech/pasko/ (`?n=Name` signs it; three.js 0.170.0 is bundled)
+- `bagong-taon/`: the New Year 2027 greeting, https://itoolbox.tech/bagong-taon/ (shares three.js, styles and scenery with `pasko/`)
 
 The contact form posts to Formspree. Products live at https://products.itoolbox.tech and the app at https://app.itoolbox.tech.

@@ -16,7 +16,7 @@ const VIEWS = { // camera position and target
   greeting: [V(0, 4.2, 25), V(0, 7.9, 0)],
 };
 
-function glowTexture() {
+export function glowTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 64;
   const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -40,7 +40,7 @@ function starGeometry(a, b) {
   return g;
 }
 
-function makeParol(glow, a, b, ringColor, size) {
+export function makeParol(glow, a, b, ringColor, size) {
   const g = new T.Group();
   g.add(new T.Mesh(starGeometry(a, b), new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide })));
   g.add(new T.Mesh(new T.TorusGeometry(0.8, 0.045, 6, 40), new T.MeshBasicMaterial({ color: ringColor })));
@@ -59,7 +59,7 @@ function makeParol(glow, a, b, ringColor, size) {
   return g;
 }
 
-function sky(scene, glow) {
+export function sky(scene, glow) {
   const g = new T.SphereGeometry(90, 24, 32), p = g.attributes.position, col = [], c = new T.Color();
   const stops = [[-1, '#10183a'], [0, '#c0607a'], [0.07, '#7a4a92'], [0.24, '#2b3585'], [0.6, '#0b1142'], [1, '#080c30']].map(([y, h]) => [y, new T.Color(h)]);
   for (let i = 0; i < p.count; i++) {
@@ -91,7 +91,7 @@ function sky(scene, glow) {
 }
 
 // Mayon-like volcano and low hills on the horizon.
-function land(scene) {
+export function land(scene) {
   const pts = [];
   for (let i = 0; i <= 12; i++) { const k = i / 12; pts.push(new T.Vector2(1.3 + 27 * k ** 2.1, 15 * (1 - k))); }
   const volcano = new T.Mesh(new T.LatheGeometry(pts, 40), new T.MeshBasicMaterial({ color: '#3b2f6e', fog: false }));
@@ -120,7 +120,7 @@ function land(scene) {
   scene.add(blades);
 }
 
-function kubo(scene, glow) {
+export function kubo(scene, glow) {
   const g = new T.Group(), wood = new T.MeshLambertMaterial({ color: '#7a4a2a' }), wall = new T.MeshLambertMaterial({ color: '#b98a4e' }), straw = new T.MeshLambertMaterial({ color: '#a57a3c', flatShading: true }), lit = new T.MeshBasicMaterial({ color: '#ffcf6a' });
   const box = (w, h, d, m, x, y, z) => { const b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
   for (const x of [-1.5, 0, 1.5]) for (const z of [-1, 1]) box(0.16, 1.1, 0.16, wood, x, 0.55, z);
@@ -143,7 +143,7 @@ function kubo(scene, glow) {
   scene.add(g);
 }
 
-function palm(scene, x, z, h, lean) {
+export function palm(scene, x, z, h, lean) {
   const g = new T.Group();
   const curve = new T.QuadraticBezierCurve3(V(0, 0, 0), V(lean * 0.2, h * 0.55, 0), V(lean, h, 0));
   g.add(new T.Mesh(new T.TubeGeometry(curve, 14, 0.13, 6), new T.MeshLambertMaterial({ color: '#5b4238' })));
