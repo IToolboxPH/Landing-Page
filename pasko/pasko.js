@@ -1,4 +1,4 @@
-// Pamaskong sorpresa: page flow. The 3D night scene lives in scene.js, and the
+// Christmas surprise: page flow. The 3D night scene lives in scene.js, and the
 // page still works (without the picture) on phones that cannot run WebGL.
 import { playCarol, setMuted } from './music.js';
 
@@ -29,11 +29,11 @@ function setStep(next) {
   show($('intro'), !!name && next === 'parol');
   show($('greeting'), next === 'greeting');
   show($('tap'), !!name && (next === 'parol' || next === 'gift'));
-  $('tap-label').textContent = next === 'gift' ? 'Buksan ang regalo' : 'I-tap ang parol';
+  $('tap-label').textContent = next === 'gift' ? 'Open the gift' : 'Tap the star';
   show($('panel'), !name || mine || next === 'greeting');
   show($('make'), !name || (!mine && next === 'greeting'));
   show($('share'), !!name && mine);
-  $('make-title').textContent = name ? 'Ikaw naman! Gumawa ng sorpresa na may pangalan mo' : 'Gumawa ng Pamaskong sorpresa na may pangalan mo';
+  $('make-title').textContent = name ? 'Your turn! Make a surprise with your name' : 'Make a Christmas surprise with your name';
   fitPanel();
 }
 
@@ -43,10 +43,10 @@ function setName(value) {
     el.textContent = name;
     el.classList.toggle('long', name.length > 11);
   }
-  document.title = name ? `Pamaskong sorpresa mula kay ${name}` : "May Pamaskong sorpresa para sa'yo";
+  document.title = name ? `A Christmas surprise from ${name}` : 'A Christmas surprise for you';
   scene?.setName(name);
   const link = `${PAGE}?n=${encodeURIComponent(name)}`;
-  const text = `May Pamaskong sorpresa ako para sa'yo 🎄 I-tap ang parol: ${link}`;
+  const text = `I made you a Christmas surprise 🎄 Tap the star: ${link}`;
   $('s-messenger').href = `fb-messenger://share?link=${encodeURIComponent(link)}`;
   $('s-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
   $('s-sms').href = `sms:?&body=${encodeURIComponent(text)}`;
@@ -81,11 +81,11 @@ async function copyLink(message) {
 
 $('tap').addEventListener('click', advance);
 $('scene').addEventListener('click', advance);
-$('s-copy').addEventListener('click', () => copyLink('Nakopya na ang link!'));
+$('s-copy').addEventListener('click', () => copyLink('Link copied!'));
 $('s-messenger').addEventListener('click', e => {
   if (/Android|iPhone|iPad/i.test(navigator.userAgent)) return;
   e.preventDefault(); // the Messenger app link only exists on phones
-  copyLink('Nakopya na ang link. I-paste sa Messenger.');
+  copyLink('Link copied. Paste it in Messenger.');
 });
 $('sound').addEventListener('click', () => {
   const on = $('sound').getAttribute('aria-pressed') !== 'true';
@@ -117,13 +117,13 @@ $('again').addEventListener('click', () => {
 setName(name);
 setStep('parol');
 try {
-  const { createScene } = await import('./scene.js');
+  const { createScene } = await import('./scene.js?v=2');
   scene = createScene($('scene'), $('tap'), $('intro'));
   scene.setName(name);
   if (step !== 'parol') scene.finish();
   setStep(step);
 } catch (err) {
-  console.warn('Walang 3D sa browser na ito:', err);
+  console.warn('No 3D in this browser:', err);
   $('scene').hidden = true;
   Object.assign($('tap').style, { left: '50%', top: '50%', transform: 'translate(-50%, -50%)' });
 }

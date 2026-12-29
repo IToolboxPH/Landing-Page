@@ -273,10 +273,10 @@ function gifts(scene) {
     g.fillStyle = '#fff4d6'; g.beginPath(); g.roundRect(6, 6, 500, 276, 34); g.fill();
     g.lineWidth = 7; g.strokeStyle = '#e0a32e'; g.beginPath(); g.roundRect(20, 20, 472, 248, 24); g.stroke();
     g.fillStyle = '#7c1027'; g.textAlign = 'center';
-    g.font = '600 42px Inter, sans-serif'; g.fillText(name ? 'Mula kay' : 'Maligayang', 256, 92);
+    g.font = '600 42px Inter, sans-serif'; g.fillText(name ? 'From' : 'Merry', 256, 92);
     let size = 124;
-    do g.font = `700 ${size -= 4}px "Oleo Script", Georgia, serif`; while (g.measureText(name || 'Pasko').width > 430 && size > 24);
-    g.fillText(name || 'Pasko', 256, 158 + size * 0.36);
+    do g.font = `700 ${size -= 4}px "Oleo Script", Georgia, serif`; while (g.measureText(name || 'Christmas').width > 430 && size > 24);
+    g.fillText(name || 'Christmas', 256, 158 + size * 0.36);
     map.needsUpdate = true;
   };
   return { gift, lid, draw };
