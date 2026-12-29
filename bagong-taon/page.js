@@ -131,7 +131,7 @@ setInterval(countdown, 20000);
 setName(name);
 setStep('kwitis');
 try {
-  const { createScene } = await import('./scene.js');
+  const { createScene } = await import('./scene.js?v=2');
   scene = createScene($('scene'), $('tap'), $('intro'));
   scene.setName(name);
   if (step !== 'kwitis') scene.finish();
