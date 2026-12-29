@@ -29,11 +29,11 @@ function setStep(next) {
   show($('intro'), !!name && next === 'kwitis');
   show($('greeting'), next === 'greeting');
   show($('tap'), !!name && (next === 'kwitis' || next === 'torotot'));
-  $('tap-label').textContent = next === 'torotot' ? 'Hipan ang torotot' : 'Sindihan ang kwitis';
+  $('tap-label').textContent = next === 'torotot' ? 'Blow the party horn' : 'Light the rocket';
   show($('panel'), !name || mine || next === 'greeting');
   show($('make'), !name || (!mine && next === 'greeting'));
   show($('share'), !!name && mine);
-  $('make-title').textContent = name ? 'Ikaw naman! Gumawa ng pagbati na may pangalan mo' : 'Gumawa ng pagbati sa Bagong Taon na may pangalan mo';
+  $('make-title').textContent = name ? 'Your turn! Make a greeting with your name' : 'Make a New Year greeting with your name';
   fitPanel();
 }
 
@@ -43,10 +43,10 @@ function setName(value) {
     el.textContent = name;
     el.classList.toggle('long', name.length > 11);
   }
-  document.title = name ? `Pagbati sa Bagong Taon mula kay ${name}` : "May pampasuwerte para sa'yo sa 2027";
+  document.title = name ? `A New Year greeting from ${name}` : 'A New Year surprise for you';
   scene?.setName(name);
   const link = `${PAGE}?n=${encodeURIComponent(name)}`;
-  const text = `May pampasuwerte ako para sa'yo sa 2027 🎆 Sindihan ang kwitis: ${link}`;
+  const text = `I made you a New Year surprise 🎆 Light the rocket: ${link}`;
   $('s-messenger').href = `fb-messenger://share?link=${encodeURIComponent(link)}`;
   $('s-facebook').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
   $('s-sms').href = `sms:?&body=${encodeURIComponent(text)}`;
@@ -73,10 +73,11 @@ async function advance() {
 }
 
 // Time left until the new year where the viewer is; gone once it arrives.
+const count = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'}`;
 function countdown() {
   const mins = Math.ceil((new Date(2027, 0, 1) - Date.now()) / 60000);
   const [d, h, m] = [Math.floor(mins / 1440), Math.floor(mins / 60) % 24, mins % 60];
-  $('countdown').textContent = mins <= 0 ? '' : d ? `${d} araw at ${h} oras na lang!` : h ? `${h} oras at ${m} minuto na lang!` : `${m} minuto na lang!`;
+  $('countdown').textContent = mins <= 0 ? '' : d ? `${count(d, 'day')} and ${count(h, 'hour')} until 2027` : h ? `${count(h, 'hour')} and ${count(m, 'minute')} until 2027` : `${count(m, 'minute')} until 2027`;
 }
 
 async function copyLink(message) {
@@ -92,11 +93,11 @@ async function copyLink(message) {
 
 $('tap').addEventListener('click', advance);
 $('scene').addEventListener('click', advance);
-$('s-copy').addEventListener('click', () => copyLink('Nakopya na ang link!'));
+$('s-copy').addEventListener('click', () => copyLink('Link copied!'));
 $('s-messenger').addEventListener('click', e => {
   if (/Android|iPhone|iPad/i.test(navigator.userAgent)) return;
   e.preventDefault(); // the Messenger app link only exists on phones
-  copyLink('Nakopya na ang link. I-paste sa Messenger.');
+  copyLink('Link copied. Paste it in Messenger.');
 });
 $('sound').addEventListener('click', () => {
   const on = $('sound').getAttribute('aria-pressed') !== 'true';
@@ -136,7 +137,7 @@ try {
   if (step !== 'kwitis') scene.finish();
   setStep(step);
 } catch (err) {
-  console.warn('Walang 3D sa browser na ito:', err);
+  console.warn('No 3D in this browser:', err);
   $('scene').hidden = true;
   Object.assign($('tap').style, { left: '50%', top: '50%', transform: 'translate(-50%, -50%)' });
 }

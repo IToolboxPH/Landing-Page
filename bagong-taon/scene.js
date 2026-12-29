@@ -106,10 +106,10 @@ function mediaNoche(scene) {
     g.fillStyle = '#fff4d6'; g.beginPath(); g.roundRect(4, 4, 632, 248, 34); g.fill();
     g.lineWidth = 7; g.strokeStyle = '#e0a32e'; g.beginPath(); g.roundRect(18, 18, 604, 220, 24); g.stroke();
     g.fillStyle = '#7c1027'; g.textAlign = 'center';
-    g.font = '600 40px Inter, sans-serif'; g.fillText(name ? 'Mula kay' : 'Manigong', 320, 80);
+    g.font = '600 40px Inter, sans-serif'; g.fillText(name ? 'From' : 'Happy', 320, 80);
     let size = 116;
-    do g.font = `700 ${size -= 4}px "Oleo Script", Georgia, serif`; while (g.measureText(name || 'Bagong Taon').width > 550 && size > 24);
-    g.fillText(name || 'Bagong Taon', 320, 144 + size * 0.36);
+    do g.font = `700 ${size -= 4}px "Oleo Script", Georgia, serif`; while (g.measureText(name || 'New Year').width > 550 && size > 24);
+    g.fillText(name || 'New Year', 320, 144 + size * 0.36);
     map.needsUpdate = true;
   };
 }
